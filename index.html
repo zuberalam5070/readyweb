@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WELCOME TO CYBER WORLD - Online Store</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: #f1f3f6; margin: 0; }
+        header { background-color: #232f3e; color: white; padding: 15px; text-align: center; }
+        nav { margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; }
+        nav a { color: #f3a847; text-decoration: none; font-weight: bold; font-size: 15px; }
+        
+        #product-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; }
+
+        .search-container { text-align: center; margin: 30px 20px 10px 20px; }
+        .search-input { padding: 12px 20px; width: 60%; max-width: 500px; border: 2px solid #2874f0; border-radius: 30px; font-size: 16px; outline: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .search-input:focus { border-color: #ff9f00; }
+
+        /* Category Dropdown Design */
+        .cat-select { background: #232f3e; color: #f3a847; border: 1px solid #f3a847; padding: 5px 10px; border-radius: 4px; font-weight: bold; font-size: 14px; cursor: pointer; outline: none; }
+        
+        /* Simple Footer Design */
+        .simple-footer { background-color: #232f3e; color: white; padding: 25px 20px; text-align: center; margin-top: 40px; border-top: 3px solid #f3a847; }
+        .simple-footer a { color: #ccc; text-decoration: none; margin: 0 10px; font-size: 14px; }
+        .simple-footer a:hover { color: white; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 style="margin: 0 0 40px 0;">WELCOME TO CYBER WORLD</h1>
+        <!-- NAYA MENU WALA HISSA (With Category Dropdown) -->
+        <nav id="main-nav">
+            <a href="index.html">Home</a> |
+            
+            <!-- Category Filter Dropdown -->
+            <select class="cat-select" id="category-filter" onchange="filterCategory()">
+                <option value="All">All Categories</option>
+                <option value="Clothing">👕 Clothing & Fashion</option>
+                <option value="Electronics">📱 Electronics & Tech</option>
+                <option value="Services">📄 Cyber Services</option>
+            </select> |
+            
+            <a href="cart.html">Cart</a> |
+            <a href="#" onclick="showAccountModal()">Account</a> |
+            <a href="login.html" style="background: #f3a847; color: #111; padding: 5px 15px; border-radius: 4px;">Login / Signup</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <input type="text" id="search-box" class="search-input" placeholder="🔍 Search for products, services, shirts..." onkeyup="liveSearch()">
+        </div>
+
+        <h2 style="text-align: center; margin-top: 20px; color: #333;">Humare Products</h2>
+        
+        <div id="product-list">
+            <p>Godown se samaan aa raha hai... Kripya prateeksha karein.</p>
+        </div>
+    </main>
+
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 40px 0;">
+
+    <!-- 5 REVIEWS SECTION (Wapas Add Kar Diya) -->
+    <div style="padding: 20px; text-align: center; background-color: #f9f9f9; margin-bottom: 20px;">
+        <h2 style="font-size: 28px; color: #333; margin-bottom: 30px;">What Our Customers Say</h2>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div style="width: 250px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="margin: 0; color: #ff9f00;">⭐⭐⭐⭐⭐</h3>
+                <p style="font-style: italic; color: #666; font-size: 14px;">"Bohot acchi quality ka samaan mila aur delivery bhi time par hui. Highly recommended!"</p>
+                <b style="color: #333; font-size: 14px;">- Nida Aziz</b>
+            </div>
+            <div style="width: 250px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="margin: 0; color: #ff9f00;">⭐⭐⭐⭐⭐</h3>
+                <p style="font-style: italic; color: #666; font-size: 14px;">"Customer support ekdum best hai. Return policy ne kaafi madad ki. Thank you Cyber World."</p>
+                <b style="color: #333; font-size: 14px;">- Intzar Ali</b>
+            </div>
+            <div style="width: 250px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="margin: 0; color: #ff9f00;">⭐⭐⭐⭐⭐</h3>
+                <p style="font-style: italic; color: #666; font-size: 14px;">"Bahut Acha laga yaha kaam kra ke. mujhe sirf payment krna pada or mera pan card mere address pr deliver ho gya. Thank you Cyber World."</p>
+                <b style="color: #333; font-size: 14px;">- Muzammil Ansari</b>
+            </div>
+            <div style="width: 250px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="margin: 0; color: #ff9f00;">⭐⭐⭐⭐⭐</h3>
+                <p style="font-style: italic; color: #666; font-size: 14px;">"Bohot achha experience raha. Yahan product select karne mein poori madad ki. Ekdum trusted jagah hai."</p>
+                <b style="color: #333; font-size: 14px;">- Danish Khan</b>
+            </div>
+            <div style="width: 250px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="margin: 0; color: #ff9f00;">⭐⭐⭐⭐⭐</h3>
+                <p style="font-style: italic; color: #666; font-size: 14px;">"Website par samaan ki cinematic photos dekh kar hi order kiya tha, asaliyat mein bhi product utna hi shaandar hai!"</p>
+                <b style="color: #333; font-size: 14px;">- Ifra Khanam</b>
+            </div>
+            <div style="width: 250px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="margin: 0; color: #ff9f00;">⭐⭐⭐⭐⭐</h3>
+                <p style="font-style: italic; color: #666; font-size: 14px;">"Shopping ke sath-sath CSC services bhi bohot fast hain. Ek hi jagah par sab kuch mil gaya."</p>
+                <b style="color: #333; font-size: 14px;">- Saniya Ansari</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIZE SELECTION POPUP -->
+    <div id="size-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 8px; width: 300px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+            <h3 id="modal-product-name" style="margin-top: 0;">Product Name</h3>
+            <p>Kripya Size Select Karein:</p>
+            <select id="size-selector" onchange="updateModalPrice()" style="width: 100%; padding: 10px; margin-bottom: 20px; font-size: 16px;">
+                <option value="S">Small (Base Price)</option>
+                <option value="M">Medium (+ ₹50)</option>
+                <option value="L">Large (+ ₹100)</option>
+                <option value="XL">Extra Large (+ ₹150)</option>
+            </select>
+            <h2 id="modal-product-price" style="color: #388e3c; margin-bottom: 20px;">₹ 0</h2>
+            <button onclick="confirmCartAdd()" style="background: #2874f0; color: white; padding: 10px 20px; border: none; font-size: 16px; cursor: pointer; border-radius: 4px; width: 100%; margin-bottom: 10px;">Confirm & Proceed</button>
+            <button onclick="closeModal()" style="background: #ccc; color: black; padding: 10px 20px; border: none; font-size: 16px; cursor: pointer; border-radius: 4px; width: 100%;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- NAYA ACCOUNT POPUP (Modal) -->
+    <div id="account-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 8px; width: 300px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+            <h2 style="margin-top: 0; color: #232f3e;">👤 My Account</h2>
+            <p style="font-size: 20px; font-weight: bold; color: #f3a847; margin-bottom: 5px;" id="acc-name">Guest User</p>
+            <p style="color: #666; margin-top: 0; font-size: 14px;">Status: <b style="color: #388e3c;">Active Customer</b></p>
+            
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+            
+            <h4 style="margin: 0 0 10px 0; color: #333;">📦 Recent Orders</h4>
+            <p style="font-size: 13px; color: #888; background: #f9f9f9; padding: 10px; border-radius: 4px;">Koi purana order nahi hai. Naye orders yahan dikhenge!</p>
+            
+            <button onclick="document.getElementById('account-modal').style.display='none'" style="background: #232f3e; color: white; padding: 10px 20px; border: none; border-radius: 100px; width: 100%; cursor: pointer; margin-top: 15px; font-size: 16px;">Close</button>
+        </div>
+    </div>
+
+    <!-- SIMPLE E-COMMERCE FOOTER -->
+    <footer class="simple-footer">
+        <div style="margin-bottom: 15px;">
+            <a href="#">About Cyber World</a> |
+            <a href="#">Contact Us</a> |
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Return Policy</a>
+        </div>
+        <div style="color: #aaa; font-size: 13px;">
+           <p style="margin: 5px 0;">Designed, Hosted & Maintained by Zuber Alam Shah.</p> 
+           Copyright &copy; 2026 Cyber World Retail. | All Rights Reserved.
+        </div>
+    </footer>
+   
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBB_gtrwY8d_80QPjnPW7_UG6iTee9OEg4",
+            authDomain: "myecommerce-a5f3d.firebaseapp.com",
+            databaseURL: "https://myecommerce-a5f3d-default-rtdb.firebaseio.com",
+            projectId: "myecommerce-a5f3d"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let allProducts = []; 
+        let isBuyNowFlow = false; 
+
+        db.collection("products").get().then((querySnapshot) => {
+            querySnapshot.forEach((doc) => {
+                allProducts.push(doc.data());
+            });
+            displayProducts(allProducts); 
+        });
+
+        function displayProducts(productsToDisplay) {
+            let productBox = document.getElementById("product-list");
+            if(!productBox) return; 
+            productBox.innerHTML = ""; 
+            
+            if (productsToDisplay.length === 0) {
+                productBox.innerHTML = "<h3 style='color: red; width: 100%; text-align: center;'>Sorry! Is category mein koi product nahi mila...</h3>";
+                return;
+            }
+
+            let today = new Date();
+            today.setDate(today.getDate() + 2); 
+            let deliveryDate = today.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+
+            productsToDisplay.forEach((item) => {
+                let safeName = item.name.replace(/'/g, "\\'"); 
+                let safeCategory = (item.category || "").replace(/'/g, "\\'");
+                let discountPercent = item.discount || 0;
+                
+                let priceHTML = "";
+                let badgeHTML = "";
+                
+                if(discountPercent > 0) {
+                    let mrpPrice = Math.round(item.price / (1 - (discountPercent / 100)));
+                    priceHTML = `<span style="text-decoration: line-through; color: #ff4d4d; font-size: 15px; margin-right: 8px;">₹ ${mrpPrice.toLocaleString('en-IN')}</span> <span style="color: #388e3c; font-size: 20px; font-weight: bold;">₹ ${item.price.toLocaleString('en-IN')}</span>`;
+                    badgeHTML = `<div style="position: absolute; top: 10px; left: 10px; background: #fb641b; color: white; padding: 4px 8px; font-size: 11px; font-weight: bold; border-radius: 4px;">${discountPercent}% OFF</div>`;
+                } else {
+                    priceHTML = `<span style="color: #388e3c; font-size: 20px; font-weight: bold;">₹ ${item.price.toLocaleString('en-IN')}</span>`;
+                }
+
+                let card = `
+                    <div style="position: relative; width: 230px; height: 430px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        ${badgeHTML}
+                        <div style="height: 140px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; margin-top: 10px;">
+                            <img src="${item.image}" alt="${item.name}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <h3 style="font-size: 15px; margin: 10px 0 5px 0; color: #333; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"><b>${item.name}</b></h3>
+                            <p style="color: #888; margin: 0 0 10px 0; font-size: 13px;">${item.company || 'Cyber World'}</p>
+                            <div style="margin-bottom: 8px;">${priceHTML}</div>
+                            <p style="font-size: 12px; color: #555; margin: 0;">Delivery by: <b>${deliveryDate}</b></p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 15px;">
+                            <button onclick="checkCategoryAndAction('${safeName}', ${item.price}, '${safeCategory}', true)" style="background: #FFA41C; color: #0F1111; border: 1px solid #FF8F00; padding: 10px; border-radius: 100px; cursor: pointer; font-size: 14px; width: 100%; font-weight: bold;">Buy Now</button>
+                            <button onclick="checkCategoryAndAction('${safeName}', ${item.price}, '${safeCategory}', false)" style="background: #FFD814; color: #0F1111; border: 1px solid #FCD200; padding: 10px; border-radius: 100px; cursor: pointer; font-size: 14px; width: 100%;">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                productBox.innerHTML += card;
+            });
+        }
+
+        // Search Box Logic
+        function liveSearch() {
+            let userKeyword = document.getElementById("search-box").value.toLowerCase();
+            let filteredProducts = allProducts.filter(item => {
+                return item.name.toLowerCase().includes(userKeyword) || 
+                       (item.company && item.company.toLowerCase().includes(userKeyword));
+            });
+            displayProducts(filteredProducts);
+        }
+
+        // Dropdown Category Filter Logic
+        function filterCategory() {
+            let catValue = document.getElementById("category-filter").value;
+            if(catValue === "All") {
+                displayProducts(allProducts);
+            } else {
+                let filteredProducts = allProducts.filter(item => {
+                    let itemName = item.name.toLowerCase();
+                    let itemCat = (item.category || "").toLowerCase();
+                    
+                    if (catValue === "Clothing" && (itemCat.includes("clothing") || itemName.includes("shirt") || itemName.includes("jeans"))) return true;
+                    if (catValue === "Electronics" && (itemCat.includes("electronic") || itemName.includes("phone") || itemName.includes("camera"))) return true;
+                    if (catValue === "Services" && (itemCat.includes("service") || itemName.includes("pan") || itemName.includes("aadhar") || itemName.includes("insurance"))) return true;
+                    
+                    return false;
+                });
+                displayProducts(filteredProducts);
+            }
+        }
+
+        function checkCategoryAndAction(name, price, category, isBuyNow) {
+            isBuyNowFlow = isBuyNow; 
+            if (category === "Clothing" || name.toLowerCase().includes("shirt") || name.toLowerCase().includes("jeans") || name.toLowerCase().includes("tshirt")) {
+                openSizeModal(name, price);
+            } else {
+                processAddToCart(name, price);
+            }
+        }
+
+        function processAddToCart(name, price) {
+            let myCart = JSON.parse(localStorage.getItem("cart")) || []; 
+            let existingItem = myCart.find(item => item.name === name);
+            if(existingItem) { existingItem.qty += 1; } 
+            else { myCart.push({ name: name, price: Number(price), qty: 1 }); }
+            localStorage.setItem("cart", JSON.stringify(myCart));
+            
+            if(isBuyNowFlow) {
+                window.location.href = "cart.html"; 
+            } else {
+                alert("✅ " + name + " Cart mein add ho gaya!"); 
+            }
+        }
+
+        let currentItemName = ""; let currentBasePrice = 0; let finalPrice = 0; let selectedSize = "S";
+        function openSizeModal(name, basePrice) {
+            currentItemName = name; currentBasePrice = Number(basePrice); finalPrice = currentBasePrice; 
+            document.getElementById("modal-product-name").innerText = name;
+            let sizeSelector = document.getElementById("size-selector");
+            if(sizeSelector) sizeSelector.value = "S"; 
+            document.getElementById("modal-product-price").innerText = "₹ " + finalPrice;
+            document.getElementById("size-modal").style.display = "flex"; 
+        }
+        function closeModal() { document.getElementById("size-modal").style.display = "none"; }
+        function updateModalPrice() {
+            let size = document.getElementById("size-selector").value; selectedSize = size;
+            if (size === "S") { finalPrice = currentBasePrice; } else if (size === "M") { finalPrice = currentBasePrice + 50; } else if (size === "L") { finalPrice = currentBasePrice + 100; } else if (size === "XL") { finalPrice = currentBasePrice + 150; }
+            document.getElementById("modal-product-price").innerText = "₹ " + finalPrice;
+        }
+        function confirmCartAdd() {
+            let fullNameWithSize = currentItemName + " (Size: " + selectedSize + ")";
+            processAddToCart(fullNameWithSize, finalPrice);
+            closeModal();
+        }
+
+        // Account Show Modal Logic
+        function showAccountModal() {
+            let loggedInUser = JSON.parse(localStorage.getItem("cyberUser"));
+            if(loggedInUser) {
+                document.getElementById("acc-name").innerText = loggedInUser.name;
+                document.getElementById("account-modal").style.display = "flex";
+            } else {
+                alert("Kripya pehle Login karein!");
+                window.location.href = "login.html";
+            }
+        }
+
+        window.onload = function() {
+            let loggedInUser = JSON.parse(localStorage.getItem("cyberUser"));
+            let navBar = document.getElementById("main-nav");
+            
+            if(loggedInUser && navBar) {
+                // Pehle se mojud "Login" hatakar Logout laga rahe hain
+                navBar.innerHTML = `
+                    <span style="color: #fff; margin-right: 15px;">👋 Welcome, <b style="color: #f3a847;">${loggedInUser.name}</b></span> | 
+                    <a href="index.html">Home</a> | 
+                    <select class="cat-select" id="category-filter" onchange="filterCategory()">
+                        <option value="All">All Categories</option>
+                        <option value="Clothing">👕 Clothing & Fashion</option>
+                        <option value="Electronics">📱 Electronics & Tech</option>
+                        <option value="Services">📄 Cyber Services</option>
+                    </select> | 
+                    <a href="cart.html">Cart</a> | 
+                    <a href="#" onclick="showAccountModal()">Account</a> | 
+                    <a href="#" onclick="logoutUser()" style="color: #ff4d4d; font-weight: bold;">Logout</a>
+                `;
+            }
+        };
+        
+        function logoutUser() { localStorage.removeItem("cyberUser"); window.location.reload(); }
+    </script>
+</body>
+</html>

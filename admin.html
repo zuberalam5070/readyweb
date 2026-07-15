@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber World - Godown Manager</title>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <style>
+        body { text-align: center; padding: 50px; font-family: Arial; background-color: #f4f4f9; }
+        .btn { padding: 15px 30px; font-size: 18px; border: none; cursor: pointer; border-radius: 5px; margin: 10px; font-weight: bold; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-delete { background: #ff4d4d; }
+        .btn-upload { background: #2874f0; }
+        .btn-delete:hover { background: #cc0000; }
+        .btn-upload:hover { background: #1a5bb8; }
+        #status { font-size: 20px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h2 style="color: #333;">Cyber World - Database Manager</h2>
+    <p>Step 1: Pehle purana kharab samaan delete karein.<br>Step 2: Fir naye 12 items upload karein.</p>
+
+    <!-- Delete Button -->
+    <button class="btn btn-delete" onclick="deleteAllItems()">🗑️ 1. Delete All Old Items</button>
+    
+    <!-- Upload Button -->
+    <button class="btn btn-upload" onclick="uploadItems()">⬆️ 2. Upload 12 New Items</button>
+    
+    <p id="status"></p>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBB_gtrwY8d_80QPjnPW7_UG6iTee9OEg4",
+            authDomain: "myecommerce-a5f3d.firebaseapp.com",
+            databaseURL: "https://myecommerce-a5f3d-default-rtdb.firebaseio.com",
+            projectId: "myecommerce-a5f3d",
+            // ... Yeh config wahi hai jo hum use kar rahe hain ...
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // NAYI LIST (12 Items cinematic aur working photos ke sath)
+        const newProducts = [
+            { name: "Vehicle Insurance Full Cover", price: 1500, image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=200", company: "Cyber World Services", discount: 5, category: "Digital" },
+            { name: "Aadhar/PAN Card Correction", price: 200, image: "https://images.picxy.com/cache/2020/6/8/17b99c5e3726c81477d968d32f4e2a5e.webp", company: "Cyber World Services", discount: 0, category: "Digital" },
+            { name: "Premium Cinematic Photo Print", price: 500, image: "https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?w=200", company: "Photo Studio", discount: 10, category: "Physical" },
+            { name: "Puma Running Shoes", price: 1200, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200", company: "Puma", discount: 10, category: "Shoes" },
+            { name: "Denim Blue Jeans", price: 850, image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=200", company: "Denim", discount: 5, category: "Clothing" },
+            { name: "Titan Smart Watch", price: 2999, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200", company: "Titan", discount: 15, category: "Accessories" },
+            { name: "Cotton Casual Shirt", price: 600, image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=200", company: "Peter England", discount: 0, category: "Clothing" },
+            { name: "HP Wireless Mouse", price: 450, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=200", company: "HP", discount: 0, category: "Electronics" },
+            { name: "Sony Headphones", price: 1500, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200", company: "Sony", discount: 20, category: "Electronics" },
+            { name: "Leather Wallet", price: 350, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=200", company: "Wildcraft", discount: 0, category: "Accessories" },
+            { name: "Polo T-Shirt", price: 400, image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=200", company: "Polo", discount: 5, category: "Clothing" },
+            { name: "Travel Backpack", price: 999, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200", company: "Skybags", discount: 10, category: "Bags" }
+
+        ];
+
+        // JADU 1: Purane saare items delete karne ka function
+        function deleteAllItems() {
+            document.getElementById("status").innerText = "Database saaf ho raha hai, kripya intezaar karein...";
+            document.getElementById("status").style.color = "orange";
+            
+            db.collection("products").get().then((querySnapshot) => {
+                let itemsDeleted = 0;
+                let totalItems = querySnapshot.size;
+                
+                if (totalItems === 0) {
+                    document.getElementById("status").innerText = "Database pehle se hi khali hai! Ab naye items upload karein.";
+                    document.getElementById("status").style.color = "green";
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    db.collection("products").doc(doc.id).delete().then(() => {
+                        itemsDeleted++;
+                        if(itemsDeleted === totalItems) {
+                            document.getElementById("status").innerText = "✅ Jadu! Purana saara kachra delete ho gaya. Ab 'Upload' button dabayein.";
+                            document.getElementById("status").style.color = "red";
+                        }
+                    });
+                });
+            });
+        }
+
+        // JADU 2: Naye items daalne ka function
+        function uploadItems() {
+            document.getElementById("status").innerText = "Uploading... Kripya wait karein...";
+            document.getElementById("status").style.color = "orange";
+            let count = 0;
+            
+            newProducts.forEach((item) => {
+                db.collection("products").add(item).then(() => {
+                    count++;
+                    if(count === newProducts.length) {
+                        document.getElementById("status").innerText = "🎉 Badhai ho! 12 naye items ekdum sahi photos ke sath add ho gaye.";
+                        document.getElementById("status").style.color = "green";
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

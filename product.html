@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <style>
+        /* Flipkart Jaisa Color aur Design */
+        body { font-family: Arial, sans-serif; background-color: #f1f3f6; margin: 0; }
+        header { background-color: #2874f0; color: white; padding: 15px; text-align: center; }
+        nav a { color: white; text-decoration: none; margin: 10px; font-weight: bold; }
+        
+        /* Main Dabbe ka design */
+        .container { display: flex; flex-wrap: wrap; max-width: 1100px; margin: 20px auto; background: white; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        
+        /* Left Side (Photos & Video) */
+        .left-col { flex: 1; min-width: 300px; padding: 20px; text-align: center; border-right: 1px solid #f0f0f0; }
+        .main-image { width: 100%; max-width: 350px; height: 350px; object-fit: contain; }
+        .thumbnail-row { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+        .thumbnail-row img { width: 60px; height: 60px; object-fit: cover; border: 1px solid #ccc; cursor: pointer; border-radius: 4px; }
+        .thumbnail-row img:hover { border-color: #2874f0; }
+        
+        /* Right Side (Details) */
+        .right-col { flex: 2; min-width: 300px; padding: 20px 40px; }
+        .company { color: #878787; font-weight: bold; font-size: 14px; text-transform: uppercase; }
+        .title { font-size: 22px; margin: 10px 0; font-weight: normal; }
+        
+        .price-section { display: flex; align-items: baseline; gap: 15px; margin: 15px 0; }
+        .price { font-size: 28px; font-weight: bold; }
+        .discount { color: #388e3c; font-weight: bold; font-size: 16px; }
+        
+        .details-list { list-style: none; padding: 0; line-height: 2.2; font-size: 15px; }
+        .details-list span { color: #878787; width: 130px; display: inline-block; font-weight: bold; }
+        
+        /* Buttons */
+        .buttons { display: flex; gap: 10px; margin-top: 25px; }
+        .btn-cart { background: #ff9f00; color: white; border: none; padding: 15px 30px; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 2px; flex: 1; }
+        .btn-buy { background: #fb641b; color: white; border: none; padding: 15px 30px; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 2px; flex: 1; }
+        
+        .video-section { margin-top: 30px; border-top: 1px solid #f0f0f0; padding-top: 20px; }
+        iframe { width: 100%; max-width: 500px; height: 280px; border: none; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Ecommerce Store</h1>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="cart.html">🛒 Cart</a>
+            <a href="product.html">product</a>
+        </nav>
+    </header>
+
+    <!-- Yahan Javascript sara data bharega -->
+    <div id="product-container"></div>
+
+    <script>
+        // 1. Memory Card se click kiye gaye product ki jankari nikalna
+        let product = JSON.parse(localStorage.getItem("selectedProduct"));
+
+        if(!product) {
+            document.getElementById("product-container").innerHTML = "<h2 style='text-align:center; padding: 50px;'>Product nahi mila. Kripya Home par wapas jayein.</h2>";
+        } else {
+            // Agar database mein koi detail chhut jaye, toh yeh automatic backup (default) laga dega
+            let companyName = product.company || "Generic Brand";
+            let sizes = product.sizes || "Standard Size";
+            let discountHTML = product.discount ? `<div class="discount">${product.discount}% off</div>` : "";
+            let delCharge = product.delivery_charge || "Free Delivery";
+            let delTime = product.delivery_time || "3-4 Din";
+            let returnPol = product.return_policy || "7 Days Return Policy";
+            let sellerName = product.seller || "Cyber World Retail"; // Aapke CSC ka professional naam
+            
+            let img2 = product.image2 || product.image;
+            let img3 = product.image3 || product.image;
+            
+            // Agar video ka link diya hai, tabhi video wala dabba banega
+            let videoHTML = product.video_link ? `
+                <div class="video-section">
+                    <h3>Product Video</h3>
+                    <iframe src="${product.video_link}"></iframe>
+                </div>` : "";
+
+            // 2. Flipkart jaisa HTML Design taiyar karna
+            let pageHTML = `
+                <div class="container">
+                    <div class="left-col">
+                        <img id="main-img" src="${product.image}" class="main-image">
+                        <div class="thumbnail-row">
+                            <img src="${product.image}" onmouseover="changeImg('${product.image}')">
+                            <img src="${img2}" onmouseover="changeImg('${img2}')">
+                            <img src="${img3}" onmouseover="changeImg('${img3}')">
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-cart" onclick="addAndGoToCart()">ADD TO CART</button>
+                            <button class="btn-buy" onclick="addAndGoToCart()">BUY NOW</button>
+                        </div>
+                    </div>
+                    
+                    <div class="right-col">
+                        <div class="company">${companyName}</div>
+                        <h1 class="title">${product.name}</h1>
+                        
+                        <div class="price-section">
+                            <div class="price">₹ ${product.price}</div>
+                            ${discountHTML}
+                        </div>
+                        
+                        <h3>Product Details</h3>
+                        <ul class="details-list">
+                            <li><span>Available Sizes</span> : ${sizes}</li>
+                            <li><span>Delivery</span> : ${delCharge} (${delTime})</li>
+                            <li><span>Return Policy</span> : ${returnPol}</li>
+                            <li><span>Seller</span> : ${sellerName}</li>
+                        </ul>
+                        
+                        ${videoHTML}
+                    </div>
+                </div>
+            `;
+            
+            // Screen par dikhana
+            document.getElementById("product-container").innerHTML = pageHTML;
+        }
+
+        // Chhoti photo par mouse le jane par main photo badalne ka function
+        function changeImg(newSrc) {
+            document.getElementById("main-img").src = newSrc;
+        }
+
+        // Samaan Cart mein daal kar sidha Cart page par le jane ka function
+        function addAndGoToCart() {
+            let myCart = JSON.parse(localStorage.getItem("cart")) || [];
+            myCart.push({ name: product.name, price: product.price });
+            localStorage.setItem("cart", JSON.stringify(myCart));
+            
+            window.location.href = "cart.html";
+        }
+    </script>
+</body>
+</html>

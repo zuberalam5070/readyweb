@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mera Cart - Cyber World</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: #f1f3f6; margin: 0; }
+        header { background-color: #232f3e; color: white; padding: 15px; text-align: center; }
+        nav a { color: #f3a847; text-decoration: none; margin: 10px; font-weight: bold; }
+        .cart-container { background-color: white; padding: 20px; margin: 30px auto; width: 65%; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .cart-item { border-bottom: 1px solid #ddd; padding: 15px 0; display: flex; justify-content: space-between; align-items: center; }
+        .btn-remove { background-color: white; color: #ff4d4d; border: 1px solid #ff4d4d; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .btn-remove:hover { background-color: #ff4d4d; color: white; }
+        .btn-order { background-color: #FFD814; color: #0F1111; padding: 15px 30px; font-size: 18px; border: 1px solid #FCD200; border-radius: 100px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 20px;}
+        .qty-btn { padding: 5px 15px; font-weight: bold; cursor: pointer; border-radius: 4px; border: 1px solid #ccc; background: #f9f9f9; font-size: 18px; color: #333; }
+        .checkout-box { background-color: #f9f9f9; padding: 20px; margin-top: 20px; border-radius: 8px; border: 1px solid #ddd; display: none; }
+        .form-input { width: 95%; padding: 10px; margin-top: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px;}
+        .bill-summary { background: #f9f9f9; padding: 15px; border-radius: 5px; border: 1px dashed #ccc; text-align: right; margin-top: 20px; }
+        
+        .suggested-container { margin-top: 50px; border-top: 2px solid #eee; padding-top: 30px; text-align: left; }
+        .suggested-grid { display: flex; gap: 15px; flex-wrap: wrap; justify-content: flex-start; margin-top: 20px; }
+        .s-card { background: white; padding: 15px; border-radius: 8px; width: 180px; border: 1px solid #e7e7e7; transition: box-shadow 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .s-card img { width: 100%; height: 120px; object-fit: contain; }
+        .s-btn { background: #FFD814; color: #111; border: 1px solid #FCD200; padding: 8px; width: 100%; margin-top: 10px; cursor: pointer; border-radius: 100px; font-weight: bold; font-size: 13px;}
+        
+        @media (max-width: 768px) { .cart-container { width: 90%; } .suggested-grid { justify-content: center; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2 style="margin: 0 0 10px 0;">Aapke item Checkout</h2>
+        <nav><a href="index.html">🏠 Back to Home & Products</a></nav>
+    </header>
+
+    <div class="cart-container">
+        <h2 style="color: #333; border-bottom: 1px solid #ddd; padding-bottom: 10px;">🛒 Shopping Cart</h2>
+        <div id="cart-list"></div>
+        
+        <div id="checkout-section">
+            <div class="bill-summary">
+                <p style="font-size: 18px;">Sub Total: <b>₹ <span id="sub-total">0</span></b></p>
+                <p style="color: #007185; font-size: 14px; font-style: italic;">(Inclusive of all taxes)</p>
+                <h3 style="margin: 10px 0 0 0; color: #B12704; font-size: 24px;">Grand Total: ₹ <span id="total-price">0</span></h3>
+            </div>
+            <button class="btn-order" id="proceed-btn" onclick="showCheckoutForm()">Proceed to Buy</button>
+        </div>
+
+        <div id="checkout-form-section" class="checkout-box">
+            <h3 style="color: #111;">📍 Delivery Details</h3>
+            <input type="text" id="cust-name" class="form-input" placeholder="Aapka Pura Naam (Full Name)" required>
+            <textarea id="cust-address" class="form-input" placeholder="Makan no, Gali, Shahar, Pincode..." rows="3" required></textarea>
+            
+            <h3 style="color: #111;">💳 Payment Option</h3>
+            <select id="payment-method" class="form-input">
+                <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                <option value="UPI / Google Pay">UPI / Google Pay</option>
+            </select>
+            <button class="btn-order" onclick="confirmFinalOrder()">Place Your Order</button>
+        </div>
+
+        <div class="suggested-container">
+            <h2 style="color: #cc6600; font-size: 20px; margin-bottom: 5px;">Customers who bought items in your cart also bought</h2>
+            <div id="suggested-grid" class="suggested-grid">
+                <p>Loading suggestions...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAYA JADU: UPI PAYMENT MODAL -->
+    <div id="upi-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 8px; width: 320px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+            <h3 style="margin-top: 0; color: #111; font-size: 22px;">Scan & Pay</h3>
+            <p style="color: #555; font-size: 14px; margin-bottom: 15px;">Paying to: <b>Cyber World</b><br>UPI ID: Q750635382@ybl</p>
+            
+            <!-- Dynamic QR Code yahan aayega -->
+            <img id="upi-qr" src="" alt="UPI QR Code" style="width: 200px; height: 200px; margin-bottom: 15px; border: 1px solid #eee; padding: 10px; border-radius: 8px;">
+            
+            <h2 style="color: #B12704; margin-top: 0;">₹ <span id="upi-amount">0</span></h2>
+            
+            <p style="font-size: 12px; color: #888; margin-bottom: 15px;">Scan this QR with any UPI app (GPay, PhonePe, Paytm) or click below on mobile.</p>
+            
+            <a id="upi-link" href="#" style="display: block; background: #2874f0; color: white; padding: 12px; text-decoration: none; border-radius: 4px; font-weight: bold; margin-bottom: 15px;">Pay via UPI App (Mobile)</a>
+            
+            <button onclick="paymentDone()" style="background: #28a745; color: white; padding: 12px; border: none; font-size: 16px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">I have Paid (Generate Bill)</button>
+            <button onclick="document.getElementById('upi-modal').style.display='none'" style="background: white; color: #ff4d4d; border: 1px solid #ff4d4d; padding: 10px; margin-top: 10px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Cancel</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBB_gtrwY8d_80QPjnPW7_UG6iTee9OEg4",
+            authDomain: "myecommerce-a5f3d.firebaseapp.com",
+            databaseURL: "https://myecommerce-a5f3d-default-rtdb.firebaseio.com",
+            projectId: "myecommerce-a5f3d"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let myCart = JSON.parse(localStorage.getItem("cart")) || [];
+        let grandTotal = 0;
+        let subTotal = 0;
+
+        function updateScreen() {
+            if(myCart.length === 0) {
+                alert("Aapka cart khali hai. Hum aapko Home page par le ja rahe hain!");
+                window.location.href = "index.html"; return; 
+            }
+
+            let cartBox = document.getElementById("cart-list");
+            subTotal = 0;
+            cartBox.innerHTML = "";
+            document.getElementById("checkout-section").style.display = "block";
+            
+            myCart.forEach((item, index) => {
+                let itemQty = Number(item.qty) || 1; 
+                let itemPrice = Number(item.price);
+                subTotal += (itemPrice * itemQty);
+                myCart[index].qty = itemQty; 
+
+                cartBox.innerHTML += `
+                    <div class="cart-item">
+                        <div style="flex: 1;">
+                            <span style="font-size: 18px; color: #0F1111; font-weight: bold;">${item.name}</span> <br>
+                            <span style="color: #B12704; font-size: 18px; font-weight: bold;">₹ ${itemPrice.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin: 0 20px;">
+                            <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                            <span style="font-size: 18px; font-weight: bold; width: 25px; text-align: center;">${itemQty}</span>
+                            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                        <button class="btn-remove" onclick="removeCartItem(${index})">Delete</button>
+                    </div>
+                `;
+            });
+            
+            grandTotal = subTotal;
+            document.getElementById("sub-total").innerText = subTotal.toLocaleString('en-IN');
+            document.getElementById("total-price").innerText = grandTotal.toLocaleString('en-IN');
+            localStorage.setItem("cart", JSON.stringify(myCart));
+        }
+
+        function changeQty(index, amount) {
+            let currentQty = Number(myCart[index].qty) || 1; 
+            let newQty = currentQty + amount;
+            if(newQty <= 0) { removeCartItem(index); } 
+            else { myCart[index].qty = newQty; updateScreen(); }
+        }
+
+        function removeCartItem(index) {
+            myCart.splice(index, 1);
+            if(myCart.length === 0) { localStorage.setItem("cart", JSON.stringify([])); }
+            updateScreen();
+        }
+
+        function showCheckoutForm() {
+            document.getElementById("proceed-btn").style.display = "none"; 
+            document.getElementById("checkout-form-section").style.display = "block"; 
+        }
+
+        function confirmFinalOrder() {
+            let customerName = document.getElementById("cust-name").value;
+            let customerAddress = document.getElementById("cust-address").value;
+            let paymentMode = document.getElementById("payment-method").value;
+            
+            if(customerName === "" || customerAddress === "") {
+                alert("Kripya apna Naam aur Address poora bharein!"); return; 
+            }
+
+            // Agar UPI select kiya hai toh QR aur link generate karein
+            if(paymentMode === "UPI / Google Pay") {
+                let upiString = `upi://pay?pa=Q750635382@ybl&pn=Cyber%20World&am=${grandTotal}&cu=INR`;
+                document.getElementById("upi-amount").innerText = grandTotal.toLocaleString('en-IN');
+                document.getElementById("upi-qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiString);
+                document.getElementById("upi-link").href = upiString;
+                document.getElementById("upi-modal").style.display = "flex";
+            } else {
+                // Agar Cash on Delivery hai toh direct bill banayein
+                generateInvoice(customerName, customerAddress, paymentMode);
+            }
+        }
+
+        function paymentDone() {
+            let customerName = document.getElementById("cust-name").value;
+            let customerAddress = document.getElementById("cust-address").value;
+            document.getElementById("upi-modal").style.display = "none";
+            generateInvoice(customerName, customerAddress, "UPI / Google Pay (Paid)");
+        }
+
+        function generateInvoice(customerName, customerAddress, paymentMode) {
+            let orderId = "CW" + Math.floor(Math.random() * 90000) + 10000;
+            let today = new Date().toLocaleDateString('en-IN');
+            let invoiceItems = "";
+            
+            myCart.forEach(item => {
+                let itemTotal = item.price * item.qty;
+                invoiceItems += `
+                    <tr>
+                        <td style="padding: 12px; border-bottom: 1px solid #ddd;">${item.name}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #ddd; text-align: center;">${item.qty}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #ddd; text-align: right;">₹ ${itemTotal.toLocaleString('en-IN')}</td>
+                    </tr>
+                `;
+            });
+
+            let billHTML = `
+                <html>
+                <head>
+                    <title>Invoice - Cyber World</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 40px; color: #333; max-width: 800px; margin: 0 auto;}
+                        .header { text-align: center; border-bottom: 2px solid #232f3e; padding-bottom: 20px; margin-bottom: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+                        th { background-color: #f1f3f6; padding: 12px; text-align: left; border-bottom: 2px solid #ddd;}
+                        .totals { text-align: right; font-size: 16px; line-height: 1.8; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1 style="color: #232f3e; margin: 0;">CYBER WORLD</h1>
+                        <p style="margin: 5px 0;">Official Retail Invoice</p>
+                    </div>
+                    <div style="margin-bottom: 30px; line-height: 1.6;">
+                        <b>Order ID:</b> ${orderId} <br><b>Date:</b> ${today} <br>
+                        <b>Customer Name:</b> ${customerName} <br>
+                        <b>Delivery Address:</b> ${customerAddress} <br>
+                        <b>Payment Method:</b> ${paymentMode}
+                    </div>
+                    <table>
+                        <thead><tr><th>Item Description</th><th style="text-align: center;">Qty</th><th style="text-align: right;">Amount</th></tr></thead>
+                        <tbody>${invoiceItems}</tbody>
+                    </table>
+                    <div class="totals">
+                        <p style="font-size: 14px; color: #777;">(Amount is inclusive of all taxes)</p>
+                        <h2 style="color: #111; border-top: 2px solid #333; padding-top: 10px;">Grand Total: ₹ ${grandTotal.toLocaleString('en-IN')}</h2>
+                    </div>
+                    <div style="text-align: center; margin-top: 50px; color: #555; border-top: 1px dashed #ccc; padding-top: 20px;">
+                        <p>Thank you for shopping at Cyber World!</p>
+                    </div>
+                </body>
+                </html>
+            `;
+
+            let printWindow = window.open('', '', 'height=700,width=800');
+            printWindow.document.write(billHTML);
+            printWindow.document.close();
+            
+            setTimeout(() => {
+                printWindow.print();
+                myCart = [];
+                localStorage.setItem("cart", JSON.stringify(myCart));
+                window.location.href = "index.html";
+            }, 500);
+        }
+
+        db.collection("products").limit(4).get().then((querySnapshot) => {
+            let suggestBox = document.getElementById("suggested-grid");
+            if(!suggestBox) return;
+            suggestBox.innerHTML = "";
+            
+            querySnapshot.forEach((doc) => {
+                let item = doc.data(); 
+                let safeName = item.name.replace(/'/g, "\\'"); 
+                
+                let sCard = `
+                    <div class="s-card">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div>
+                            <h4 style="font-size:13px; margin: 10px 0 5px 0; color: #0F1111; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${item.name}</h4>
+                            <p style="margin: 0; font-weight: bold; color: #B12704; font-size: 16px;">₹ ${Number(item.price).toLocaleString('en-IN')}</p>
+                        </div>
+                        <button class="s-btn" onclick="addFromSuggest('${safeName}', ${item.price})">Add to Cart</button>
+                    </div>
+                `;
+                suggestBox.innerHTML += sCard;
+            });
+        });
+
+        function addFromSuggest(name, price) {
+            let existingItem = myCart.find(item => item.name === name);
+            if(existingItem) {
+                existingItem.qty = (Number(existingItem.qty) || 1) + 1;
+            } else {
+                myCart.push({ name: name, price: Number(price), qty: 1 });
+            }
+            localStorage.setItem("cart", JSON.stringify(myCart));
+            updateScreen(); 
+            alert("✅ " + name + " Cart mein add ho gaya!");
+        }
+
+        updateScreen();
+    </script>
+</body>
+</html>
